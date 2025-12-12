@@ -1,0 +1,107 @@
+{
+  "info": {
+    "name": "Kengile Inquiries API",
+    "description": "API collection for managing customer inquiries",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create Inquiry",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john.doe@example.com\",\n  \"mobile\": \"+1234567890\",\n  \"description\": \"I would like to inquire about your services and get more information.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/inquiries",
+          "host": ["{{base_url}}"],
+          "path": ["api", "inquiries"]
+        }
+      }
+    },
+    {
+      "name": "Get All Inquiries",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/inquiries",
+          "host": ["{{base_url}}"],
+          "path": ["api", "inquiries"]
+        }
+      }
+    },
+    {
+      "name": "Get Inquiry by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/inquiries/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "inquiries", "1"]
+        }
+      }
+    },
+    {
+      "name": "Update Inquiry",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Updated inquiry description with more details.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/inquiries/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "inquiries", "1"]
+        }
+      }
+    },
+    {
+      "name": "Delete Inquiry",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/inquiries/1",
+          "host": ["{{base_url}}"],
+          "path": ["api", "inquiries", "1"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ]
+}
+
